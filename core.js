@@ -16,15 +16,11 @@
  * @returns {boolean}
  */
 function isInteger(n) {
-    // Ваш код
-    if (n%1===0){  
-        
+    if (n % 1 === 0) {
         return true;
-
-    } else{
-        
+    } else {
         return false;
-    }
+    } 
 }
 
 /**
@@ -36,7 +32,11 @@ function isInteger(n) {
  * @returns {number[]}
  */
 function even() {
-    // Ваш код
+    let result = [];
+    for (let i = 2; i <= 20; i += 2) {
+        result.push(i);
+    }
+    return result;
 }
 
 /**
@@ -48,7 +48,11 @@ function even() {
  * @returns {number}
  */
 function sumTo(n) {
-    // Ваш код
+    let sum = 0;
+    for (let i = 1; i <= n; i++) {
+        sum += i;
+    }
+    return sum;
 }
 
 /**
@@ -61,7 +65,10 @@ function sumTo(n) {
  * @returns {number}
  */
 function recSumTo(n) {
-    // Ваш код
+    if (n <= 1) {
+        return n;
+    }
+    return n + recSumTo(n - 1);
 }
 
 /**
@@ -73,7 +80,11 @@ function recSumTo(n) {
  * @returns {number}
  */
 function factorial(n) {
-    // Ваш код
+    let result = 1;
+    for (let i = 2; i <= n; i++) {
+        result *= i;
+    }
+    return result;
 }
 
 /**
@@ -86,7 +97,16 @@ function factorial(n) {
  * @returns {boolean}
  */
 function isBinary(n) {
-    // Ваш код
+    if (n < 1) {
+        return false;
+    }
+    while (n > 1) {
+        if (n % 2 !== 0) {
+            return false;
+        }
+        n = n / 2;
+    }
+    return true;
 }
 
 /**
@@ -100,7 +120,21 @@ function isBinary(n) {
  * @returns {number}
  */
 function fibonacci(n) {
-    // Ваш код
+    if (n === 0) {
+        return 0;
+    }
+    if (n === 1) {
+        return 1;
+    }
+
+    let prev = 0;
+    let curr = 1;
+    for (let i = 2; i <= n; i++) {
+        let next = prev + curr;
+        prev = curr;
+        curr = next;
+    }
+    return curr;
 }
 
 /**
@@ -128,7 +162,15 @@ function fibonacci(n) {
  * @returns {Function}
  */
 function getOperationFn(initialValue, operatorFn) {
-    // Ваш код
+    let current = initialValue;
+
+    return function (newValue) {
+        if (!operatorFn) {
+            return initialValue;
+        }
+        current = operatorFn(current, newValue);
+        return current;
+    };
 }
 
 /**
@@ -149,7 +191,24 @@ function getOperationFn(initialValue, operatorFn) {
  * @returns {Function}
  */
 function sequence(start, step) {
-    // Ваш код
+    if (start === undefined) {
+        start = 0;
+    }
+    if (step === undefined) {
+        step = 1;
+    }
+
+    let current = start;
+    let isFirstCall = true;
+
+    return function () {
+        if (isFirstCall) {
+            isFirstCall = false;
+            return current;
+        }
+        current += step;
+        return current;
+    };
 }
 
 /**
@@ -174,7 +233,45 @@ function sequence(start, step) {
  * @returns {boolean}
  */
 function deepEqual(firstObject, secondObject) {
-    // Ваш код
+    if (firstObject === secondObject) {
+        return true;
+    }
+
+    if (Number.isNaN(firstObject) && Number.isNaN(secondObject)) {
+        return true;
+    }
+
+    if (
+        firstObject === null ||
+        secondObject === null ||
+        typeof firstObject !== 'object' ||
+        typeof secondObject !== 'object'
+    ) {
+        return false;
+    }
+
+    if (Array.isArray(firstObject) !== Array.isArray(secondObject)) {
+        return false;
+    }
+
+    let keys1 = Object.keys(firstObject);
+    let keys2 = Object.keys(secondObject);
+
+    if (keys1.length !== keys2.length) {
+        return false;
+    }
+
+    for (let i = 0; i < keys1.length; i++) {
+        let key = keys1[i];
+        if (!Object.prototype.hasOwnProperty.call(secondObject, key)) {
+            return false;
+        }
+        if (!deepEqual(firstObject[key], secondObject[key])) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 module.exports = {
